@@ -1,0 +1,425 @@
+'use strict';
+/* Айтеке — клиент. Без сборки и зависимостей. */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* приватный режим */ } },
+};
+
+const T = {
+  ru: {
+    tagline: 'ИИ-юрист Казахстана', newChat: 'Новый разговор', clearAll: 'Очистить историю',
+    railNote: 'Справочная информация, не юридическая консультация.',
+    tabChat: 'Консультация', tabOracle: 'Оракул', tabDoc: 'Документ', tabLaws: 'Законы',
+    chatPh: 'Опиши ситуацию или задай вопрос…',
+    helloH: 'Спроси про закон — получишь статью, а не догадку', helloP: 'Отвечаю по тексту кодексов Казахстана и показываю дословную норму, на которую опираюсь. Если в базе ответа нет, так и скажу.',
+    scenarios: 'Частые ситуации', toOracle: 'Оракул',
+    oracleH: 'Оракул: разбор ситуации', oracleLead: 'Опиши, что произошло: кто, когда, что подписано, какие есть доказательства. Оракул оценит перспективы и риски и подскажет шаги. Процентов выигрыша он не обещает: статистики судебной практики у него нет.',
+    oraclePh: 'Например: работаю 3 года по договору, вчера вручили уведомление о сокращении, но мою должность не сократили…', oracleGo: 'Разобрать ситуацию', oracleFollow: 'Дополнить ситуацию', oracleFollowPh: 'Что ещё важно? Новые факты, документы, ответ работодателя…',
+    docH: 'Проверка документа', docLead: 'Загрузи договор, приказ или претензию: PDF, DOCX, текст или фото. Я отмечу рискованные пункты и сверю их с нормами из базы.',
+    drop: 'Перетащи файл сюда или нажми, чтобы выбрать', focusPh: 'На что обратить внимание? (необязательно)', docTextPh: 'Или вставь текст документа сюда', docGo: 'Проверить документ',
+    lawsH: 'Справочник норм', lawsLead: 'Поиск по тексту загруженных кодексов. Можно написать слова («залог аренда») или номер: «ст. 52 трудовой».', findPh: 'Что найти в законах?', find: 'Найти', catalogH: 'В базе сейчас',
+    normsH: 'Нормы, на которые опирается ответ', normsFoot: 'Текст дословно из загруженных кодексов. Актуальность проверяйте на adilet.zan.kz.',
+    copy: 'Копировать', copied: 'Скопировано', regen: 'Ещё раз', toChat: 'В чат', print: 'Печать / PDF', showNorms: 'Нормы',
+    thinking: 'Ищу нормы и отвечаю…', newTitle: 'Новый разговор', noHistory: 'Здесь появятся твои разговоры.',
+    errNet: 'Не удалось связаться с сервером. Проверь интернет и попробуй ещё раз.', retry: 'Повторить',
+    emptyIndex: 'База законов пуста. Положи кодексы в папку laws/ и выполни: python scripts/build_index.py',
+    noKey: 'Ключ модели не настроен (GROQ_API_KEY). Ответы не заработают, пока его нет в .env.',
+    notFound: 'Ничего не найдено. Попробуй другие слова.', article: 'ст.', fragment: 'фрагмент', articles: 'статей', confirmClear: 'Удалить все разговоры на этом устройстве?',
+    fileChosen: 'Файл', needInput: 'Загрузи файл или вставь текст.', oracleMin: 'Опиши ситуацию подробнее — хотя бы пару предложений.', analyzing: 'Читаю документ и сверяю с нормами…', oracleWorking: 'Анализирую ситуацию…',
+    mic: 'Говори…',
+  },
+  kz: {
+    tagline: 'Қазақстанның ЖИ-заңгері', newChat: 'Жаңа әңгіме', clearAll: 'Тарихты тазалау',
+    railNote: 'Анықтамалық ақпарат, заңгерлік кеңес емес.',
+    tabChat: 'Кеңес', tabOracle: 'Оракул', tabDoc: 'Құжат', tabLaws: 'Заңдар',
+    chatPh: 'Жағдайды сипатта немесе сұрақ қой…',
+    helloH: 'Заң туралы сұра — болжам емес, бап аласың', helloP: 'Қазақстан кодекстерінің мәтіні бойынша жауап беремін және сүйенген нормамды сөзбе-сөз көрсетемін. Базада жауап болмаса, ашық айтамын.',
+    scenarios: 'Жиі кездесетін жағдайлар', toOracle: 'Оракул',
+    oracleH: 'Оракул: жағдайды талдау', oracleLead: 'Не болғанын сипатта: кім, қашан, не қол қойылды, қандай дәлел бар. Оракул мүмкіндіктер мен тәуекелдерді бағалап, қадамдарды ұсынады. Жеңіс пайызын уәде етпейді: онда сот тәжірибесінің статистикасы жоқ.',
+    oraclePh: 'Мысалы: 3 жыл шарт бойынша жұмыс істеймін, кеше қысқарту туралы хабарлама тапсырды, бірақ менің лауазымым қысқартылмаған…', oracleGo: 'Жағдайды талдау', oracleFollow: 'Жағдайды толықтыру', oracleFollowPh: 'Тағы не маңызды? Жаңа фактілер, құжаттар, жұмыс берушінің жауабы…',
+    docH: 'Құжатты тексеру', docLead: 'Шарт, бұйрық немесе талап-арызды жүктеңіз: PDF, DOCX, мәтін немесе фото. Тәуекелді тармақтарды белгілеп, базадағы нормалармен салыстырамын.',
+    drop: 'Файлды осы жерге тастаңыз немесе таңдау үшін басыңыз', focusPh: 'Неге назар аудару керек? (міндетті емес)', docTextPh: 'Немесе құжат мәтінін осында қойыңыз', docGo: 'Құжатты тексеру',
+    lawsH: 'Нормалар анықтамалығы', lawsLead: 'Жүктелген кодекстердің мәтіні бойынша іздеу. Сөздер («кепілақы жалдау») немесе нөмір: «52-бап еңбек».', findPh: 'Заңдардан нені іздейміз?', find: 'Іздеу', catalogH: 'Қазіргі базада',
+    normsH: 'Жауап сүйенетін нормалар', normsFoot: 'Мәтін жүктелген кодекстерден сөзбе-сөз алынған. Өзектілігін adilet.zan.kz сайтында тексеріңіз.',
+    copy: 'Көшіру', copied: 'Көшірілді', regen: 'Қайта', toChat: 'Чатқа', print: 'Басып шығару / PDF', showNorms: 'Нормалар',
+    thinking: 'Нормаларды іздеп, жауап дайындап жатырмын…', newTitle: 'Жаңа әңгіме', noHistory: 'Әңгімелеріңіз осында пайда болады.',
+    errNet: 'Серверге қосыла алмадым. Интернетті тексеріп, қайта көріңіз.', retry: 'Қайталау',
+    emptyIndex: 'Заңдар базасы бос. Кодекстерді laws/ папкасына салып, іске қосыңыз: python scripts/build_index.py',
+    noKey: 'Модель кілті бапталмаған (GROQ_API_KEY). .env файлына қоспайынша жауап жұмыс істемейді.',
+    notFound: 'Ештеңе табылмады. Басқа сөздерді көріңіз.', article: 'бап', fragment: 'үзінді', articles: 'бап', confirmClear: 'Осы құрылғыдағы барлық әңгімелерді өшіру керек пе?',
+    fileChosen: 'Файл', needInput: 'Файл жүктеңіз немесе мәтін қойыңыз.', oracleMin: 'Жағдайды толығырақ сипаттаңыз — кемінде екі сөйлем.', analyzing: 'Құжатты оқып, нормалармен салыстырудамын…', oracleWorking: 'Жағдайды талдап жатырмын…',
+    mic: 'Айтыңыз…',
+  },
+};
+
+let lang = store.get('aiteke_lang', 'ru');
+let chats = store.get('aiteke_chats', []);
+let activeId = store.get('aiteke_active', null);
+let busy = false;
+let oracleLast = '';   // последний анализ и ситуация (для дополнения)
+let oracleSit = '';
+const t = k => (T[lang][k] ?? T.ru[k] ?? k);
+
+/* ---------- безопасный мини-Markdown ---------- */
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function inline(s) {
+  return s
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])_(.+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
+    .replace(/\[(?:Источник|Дереккөз|Источники)\s*(\d+)\]/g, '<button class="cite" data-n="$1" type="button">$1</button>');
+}
+function md(src) {
+  const lines = esc(src || '').split('\n');
+  let html = '', list = null;
+  const close = () => { if (list) { html += `</${list}>`; list = null; } };
+  for (const raw of lines) {
+    const l = raw.trimEnd();
+    let m;
+    if ((m = l.match(/^#{1,4}\s+(.*)$/))) { close(); html += `<h2>${inline(m[1])}</h2>`; }
+    else if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; } html += `<li>${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) { if (list !== 'ol') { close(); html += '<ol>'; list = 'ol'; } html += `<li>${inline(m[1])}</li>`; }
+    else if (!l.trim()) close();
+    else { close(); html += `<p>${inline(l)}</p>`; }
+  }
+  close();
+  return html;
+}
+
+/* ---------- состояние чатов ---------- */
+const save = () => { store.set('aiteke_chats', chats.slice(0, 60)); store.set('aiteke_active', activeId); };
+const cur = () => chats.find(c => c.id === activeId);
+function newChat(select = true) {
+  const c = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: '', messages: [], ts: Date.now() };
+  chats.unshift(c);
+  if (select) activeId = c.id;
+  save();
+  return c;
+}
+function renderHistory() {
+  const box = $('#history');
+  const items = chats.filter(c => c.messages.length);
+  if (!items.length) { box.innerHTML = `<p class="h-empty">${esc(t('noHistory'))}</p>`; return; }
+  box.innerHTML = '';
+  for (const c of items) {
+    const b = document.createElement('div');
+    b.className = 'h-item' + (c.id === activeId ? ' on' : '');
+    b.tabIndex = 0;
+    b.innerHTML = `<span>${esc(c.title || t('newTitle'))}</span><button class="del" aria-label="Удалить" type="button"><svg><use href="#i-trash"/></svg></button>`;
+    b.onclick = e => {
+      if (e.target.closest('.del')) { chats = chats.filter(x => x.id !== c.id); if (activeId === c.id) activeId = null; save(); ensureChat(); renderAll(); return; }
+      activeId = c.id; save(); showTab('chat'); renderAll(); closeRail();
+    };
+    b.onkeydown = e => { if (e.key === 'Enter') b.onclick(e); };
+    box.append(b);
+  }
+}
+function ensureChat() {
+  if (!cur()) {
+    const empty = chats.find(c => !c.messages.length);
+    if (empty) activeId = empty.id; else newChat();
+  }
+}
+
+/* ---------- сценарии ---------- */
+let scenarios = [];
+async function loadScenarios() {
+  try { scenarios = (await (await fetch('/api/scenarios')).json()).items; } catch { scenarios = []; }
+}
+
+/* ---------- рендер чата ---------- */
+function srcLabel(s) { return s.article ? `${t('article')} ${s.article}` : t('fragment'); }
+function sourcesHtml(srcs) {
+  if (!srcs || !srcs.length) return '';
+  return `<div class="srcs">${srcs.map(s => `<button class="chip" type="button" data-n="${s.n}"><b>${esc(srcLabel(s))}</b><span>${esc(s.law)}</span></button>`).join('')}</div>`;
+}
+function msgEl(m, idx) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + (m.role === 'user' ? 'user' : 'ai');
+  if (m.role === 'user') { el.innerHTML = `<div class="bubble">${esc(m.content)}</div>`; return el; }
+  el._src = m.sources || [];
+  el.innerHTML = `<div class="bubble md">${m.error ? `<div class="err">${esc(m.content)}</div>` : md(m.content)}</div>${sourcesHtml(m.sources)}
+    <div class="acts"><button class="act" data-a="copy" type="button"><svg><use href="#i-copy"/></svg>${esc(t('copy'))}</button>
+    ${m.sources && m.sources.length ? `<button class="act" data-a="norms" type="button"><svg><use href="#i-book"/></svg>${esc(t('showNorms'))}</button>` : ''}
+    ${m.error ? `<button class="act" data-a="retry" type="button"><svg><use href="#i-refresh"/></svg>${esc(t('retry'))}</button>` : ''}</div>`;
+  el.dataset.idx = idx;
+  return el;
+}
+function renderHello(log) {
+  const sc = scenarios.map(s => `<button class="sc" type="button" data-sc="${s.id}"><svg><use href="#i-${s.icon}"/></svg><span><b>${esc(s.title[lang])}</b><small>${esc(s.hint[lang])}</small></span>${s.mode === 'oracle' ? `<span class="tag">${esc(t('toOracle'))}</span>` : ''}</button>`).join('');
+  log.innerHTML = `<div class="hello"><h1>${esc(t('helloH'))}</h1><svg class="rule" aria-hidden="true"><rect width="100%" height="14" fill="url(#orn)"/></svg><p>${esc(t('helloP'))}</p></div>
+    <h3 class="h3">${esc(t('scenarios'))}</h3><div class="sc-list">${sc}</div>`;
+}
+function renderChat() {
+  const log = $('#chatLog'), c = cur();
+  log.innerHTML = '';
+  if (!c || !c.messages.length) { renderHello(log); return; }
+  c.messages.forEach((m, i) => log.append(msgEl(m, i)));
+  scrollDown(true);
+}
+function scrollDown(force) {
+  const s = $('#chatScroll');
+  const near = s.scrollHeight - s.scrollTop - s.clientHeight < 160;
+  if (force || near) s.scrollTop = s.scrollHeight;
+}
+
+/* ---------- отправка в чат (стриминг) ---------- */
+async function sendChat(text, retryOf) {
+  text = (text || '').trim();
+  if (!text || busy) return;
+  const c = cur();
+  if (retryOf === undefined) {
+    c.messages.push({ role: 'user', content: text });
+    if (!c.title) c.title = text.slice(0, 48);
+  }
+  busy = true; $('#chatSend').disabled = true;
+  const history = c.messages.slice(0, -1).filter(m => !m.error).map(m => ({ role: m.role, content: m.content }));
+  const ai = { role: 'assistant', content: '', sources: [] };
+  c.messages.push(ai);
+  renderChat(); renderHistory();
+  const el = $('#chatLog').lastElementChild;
+  const bubble = $('.bubble', el);
+  bubble.innerHTML = `<span class="dots"><i></i><i></i><i></i></span>`;
+  scrollDown(true);
+  try {
+    const r = await fetch('/api/ask/stream', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, lang, history }) });
+    const ct = r.headers.get('content-type') || '';
+    if (!r.ok || ct.includes('application/json')) {
+      const j = await r.json();
+      if (j.error) throw new Error(j.error);
+      ai.content = j.answer; ai.sources = j.sources || []; if (j.cited && j.cited.length) ai.sources = ai.sources.filter(x => j.cited.includes(x.n));
+    } else {
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let buf = '', disclaimer = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let nl;
+        while ((nl = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+          if (!line) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === 'sources') { ai.sources = ev.sources; }
+          else if (ev.type === 'delta') { ai.content += ev.text; bubble.innerHTML = md(ai.content); scrollDown(); }
+          else if (ev.type === 'error') throw new Error(ev.message);
+          else if (ev.type === 'done') { disclaimer = ev.disclaimer || ''; if (ev.cited && ev.cited.length) ai.sources = ai.sources.filter(x => ev.cited.includes(x.n)); }
+        }
+      }
+      if (disclaimer && !/Это справочная информация|Бұл анықтамалық ақпарат/.test(ai.content.slice(-400))) ai.content += `\n\n_${disclaimer}_`;
+    }
+    if (ai.sources.length) openNorms(ai.sources, null, false);
+  } catch (e) {
+    ai.error = true;
+    ai.content = (e && e.message && e.message !== 'Failed to fetch') ? e.message : t('errNet');
+    ai.retryText = text;
+  }
+  busy = false; $('#chatSend').disabled = false;
+  save(); renderChat(); renderHistory();
+}
+
+/* ---------- панель норм ---------- */
+function openNorms(srcs, focusN, show = true) {
+  const body = $('#normsBody');
+  body.innerHTML = srcs.map(s => `<div class="norm" id="norm-${s.n}"><h4>${esc(srcLabel(s))}${s.title ? '. ' + esc(s.title) : ''}</h4><div class="t">[${s.n}] ${esc(s.law)}</div><pre>${esc(s.text)}</pre></div>`).join('');
+  if (show) $('.shell').classList.add('norms-open');
+  if (focusN) {
+    const n = $('#norm-' + focusN);
+    if (n) { n.scrollIntoView({ block: 'start' }); n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 1400); }
+  }
+}
+function showNormsFor(el, n) {
+  const src = el._src || [];
+  if (!src.length) return;
+  openNorms(src, n || null, true);
+}
+
+/* ---------- вкладки ---------- */
+function showTab(name) {
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
+  if (name !== 'chat') $('.shell').classList.remove('norms-open');
+  if (name === 'laws') loadCatalog();
+  store.set('aiteke_tab', name);
+}
+
+/* ---------- Оракул ---------- */
+function resultCard(html, sources) {
+  return `<div class="result" data-has-src="${sources && sources.length ? 1 : 0}"><div class="md">${md(html)}</div>${sourcesHtml(sources)}
+  <div class="acts"><button class="act" data-a="copy" type="button"><svg><use href="#i-copy"/></svg>${esc(t('copy'))}</button>
+  ${sources && sources.length ? `<button class="act" data-a="norms" type="button"><svg><use href="#i-book"/></svg>${esc(t('showNorms'))}</button>` : ''}
+  <button class="act" data-a="print" type="button"><svg><use href="#i-print"/></svg>${esc(t('print'))}</button></div></div>`;
+}
+async function post(url, body, isForm) {
+  const r = await fetch(url, { method: 'POST', headers: isForm ? undefined : { 'Content-Type': 'application/json' }, body: isForm ? body : JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: t('errNet') }));
+  if (!r.ok || j.error) throw new Error(j.error || t('errNet'));
+  return j;
+}
+async function runOracle(extra) {
+  const inp = $('#oracleInput');
+  const text = inp.value.trim();
+  if (text.length < 25) { $('#oracleOut').innerHTML = `<div class="err">${esc(t('oracleMin'))}</div>`; return; }
+  const out = $('#oracleOut'), btn = $('#oracleGo');
+  btn.disabled = true;
+  out.innerHTML = `<div class="result"><span class="dots"><i></i><i></i><i></i></span> <span class="muted">${esc(t('oracleWorking'))}</span></div>`;
+  try {
+    const sit = extra ? oracleSit + '\n\n+ ' + extra : text;
+    const j = await post('/api/oracle', { situation: sit, lang, prev_analysis: extra ? oracleLast : '' });
+    oracleSit = sit; oracleLast = j.analysis;
+    out.innerHTML = resultCard(j.analysis, j.sources) + `<div class="followup"><h3 class="h3">${esc(t('oracleFollow'))}</h3><textarea id="oracleExtra" rows="3" placeholder="${esc(t('oracleFollowPh'))}"></textarea><div class="row"><button class="btn" id="oracleMore" type="button">${esc(t('oracleFollow'))}</button><button class="btn" id="oracleChat" type="button">${esc(t('toChat'))}</button></div></div>`;
+    $('.result', out)._src = j.sources;
+    $('#oracleMore').onclick = () => { const v = $('#oracleExtra').value.trim(); if (v) runOracle(v); };
+    $('#oracleChat').onclick = () => { const c = newChat(); c.title = text.slice(0, 48); showTab('chat'); renderAll(); $('#chatInput').value = text; $('#chatInput').focus(); };
+  } catch (e) { out.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  btn.disabled = false;
+}
+
+/* ---------- Документ ---------- */
+let docFile = null;
+function setFile(f) {
+  docFile = f;
+  const d = $('#drop');
+  d.classList.toggle('has', !!f);
+  $('#dropText').textContent = f ? `${t('fileChosen')}: ${f.name} (${Math.round(f.size / 1024)} КБ)` : t('drop');
+}
+async function runDoc() {
+  const text = $('#docText').value.trim();
+  const out = $('#docOut'), btn = $('#docGo');
+  if (!docFile && !text) { out.innerHTML = `<div class="err">${esc(t('needInput'))}</div>`; return; }
+  const fd = new FormData();
+  if (docFile) fd.append('file', docFile);
+  fd.append('text_input', text); fd.append('focus', $('#docFocus').value); fd.append('lang', lang);
+  btn.disabled = true;
+  out.innerHTML = `<div class="result"><span class="dots"><i></i><i></i><i></i></span> <span class="muted">${esc(t('analyzing'))}</span></div>`;
+  try {
+    const j = await post('/api/analyze', fd, true);
+    out.innerHTML = resultCard(j.analysis, j.sources);
+    $('.result', out)._src = j.sources;
+  } catch (e) { out.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  btn.disabled = false;
+}
+
+/* ---------- Законы ---------- */
+async function loadCatalog() {
+  const box = $('#catalog');
+  try {
+    const j = await (await fetch('/api/laws')).json();
+    if (!j.laws.length) { box.innerHTML = `<div class="empty">${esc(t('emptyIndex')).replace(/(python [\w\/. ]+|laws\/)/g, '<code>$1</code>')}</div>`; return; }
+    box.innerHTML = j.laws.map(l => `<div class="cat"><span>${esc(l.name)} <span class="muted">· ${l.lang === 'kz' ? 'ҚАЗ' : 'РУС'}</span></span><span>${l.articles} ${esc(t('articles'))}</span></div>`).join('');
+  } catch { box.innerHTML = `<div class="err">${esc(t('errNet'))}</div>`; }
+}
+async function runFind(q) {
+  const out = $('#findOut');
+  if (!q.trim()) { out.innerHTML = ''; return; }
+  try {
+    const j = await (await fetch('/api/find?lang=' + lang + '&q=' + encodeURIComponent(q))).json();
+    if (j.error) throw new Error(j.error);
+    out.innerHTML = j.results.length ? j.results.map(r => `<div class="hit"><h4>${esc(r.law)}, ${r.article ? esc(t('article')) + ' ' + esc(r.article) : esc(t('fragment'))}${r.title ? '. ' + esc(r.title) : ''}</h4><pre>${esc(r.text)}</pre></div>`).join('') : `<div class="empty">${esc(t('notFound'))}</div>`;
+  } catch (e) { out.innerHTML = `<div class="err">${esc(e.message || t('errNet'))}</div>`; }
+}
+
+/* ---------- язык, тема, мобильное меню ---------- */
+function applyLang() {
+  document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
+  $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  setFile(docFile);
+  store.set('aiteke_lang', lang);
+}
+function applyTheme(th) {
+  document.documentElement.dataset.theme = th;
+  store.set('aiteke_theme', th);
+}
+const openRail = () => { $('#rail').classList.add('open'); $('#scrim').classList.add('show'); };
+const closeRail = () => { $('#rail').classList.remove('open'); $('#scrim').classList.remove('show'); };
+function renderAll() { applyLang(); renderHistory(); renderChat(); }
+
+/* ---------- голос ---------- */
+function setupMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const btn = $('#micBtn'); btn.hidden = false;
+  let rec = null;
+  btn.onclick = () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = lang === 'kz' ? 'kk-KZ' : 'ru-RU'; rec.interimResults = true;
+    const base = $('#chatInput').value;
+    btn.classList.add('rec');
+    rec.onresult = e => { $('#chatInput').value = (base + ' ' + [...e.results].map(r => r[0].transcript).join('')).trim(); autoGrow(); };
+    rec.onend = rec.onerror = () => { btn.classList.remove('rec'); rec = null; };
+    rec.start();
+  };
+}
+function autoGrow() { const i = $('#chatInput'); i.style.height = 'auto'; i.style.height = Math.min(i.scrollHeight, 180) + 'px'; }
+
+/* ---------- события ---------- */
+document.addEventListener('click', e => {
+  const sc = e.target.closest('.sc');
+  if (sc) {
+    const s = scenarios.find(x => x.id === sc.dataset.sc);
+    if (!s) return;
+    if (s.mode === 'oracle') { showTab('oracle'); $('#oracleInput').value = s.text[lang]; $('#oracleInput').focus(); }
+    else sendChat(s.text[lang]);
+    return;
+  }
+  const cite = e.target.closest('.cite, .chip');
+  if (cite) {
+    const holder = cite.closest('.msg, .result');
+    if (holder && holder._src) { showNormsFor(holder, cite.dataset.n); }
+    return;
+  }
+  const act = e.target.closest('.act');
+  if (act) {
+    const holder = act.closest('.msg, .result');
+    const a = act.dataset.a;
+    if (a === 'copy') {
+      const txt = $('.md', holder).innerText;
+      navigator.clipboard?.writeText(txt).then(() => { const old = act.lastChild.textContent; act.lastChild.textContent = t('copied'); setTimeout(() => { act.lastChild.textContent = old; }, 1400); });
+    } else if (a === 'norms') showNormsFor(holder);
+    else if (a === 'print') window.print();
+    else if (a === 'retry') {
+      const c = cur(); const last = c.messages.pop();
+      const userMsg = c.messages[c.messages.length - 1];
+      if (userMsg) { c.messages.pop(); sendChat(userMsg.content); } else { c.messages.push(last); }
+    }
+  }
+});
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); };
+$$('.seg button').forEach(b => b.onclick = () => { lang = b.dataset.lang; renderAll(); if ($('#pane-laws').classList.contains('on')) loadCatalog(); });
+$('#themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#newChat').onclick = () => { const e = chats.find(c => !c.messages.length); if (e) activeId = e.id; else newChat(); save(); showTab('chat'); renderAll(); closeRail(); $('#chatInput').focus(); };
+$('#clearAll').onclick = () => { if (confirm(t('confirmClear'))) { chats = []; activeId = null; ensureChat(); save(); renderAll(); } };
+$('#menuBtn').onclick = openRail; $('#railClose').onclick = closeRail; $('#scrim').onclick = closeRail;
+$('#normsClose').onclick = () => $('.shell').classList.remove('norms-open');
+$('#chatForm').onsubmit = e => { e.preventDefault(); const i = $('#chatInput'); const v = i.value; i.value = ''; autoGrow(); sendChat(v); };
+$('#chatInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#chatForm').requestSubmit(); } });
+$('#chatInput').addEventListener('input', autoGrow);
+$('#oracleGo').onclick = () => runOracle();
+$('#oracleInput').addEventListener('input', e => { $('#oracleCount').textContent = e.target.value.length + ' / 3500'; });
+$('#docGo').onclick = runDoc;
+$('#findForm').onsubmit = e => { e.preventDefault(); runFind($('#findInput').value); };
+const drop = $('#drop'), fileIn = $('#docFile');
+drop.onclick = e => { if (e.target !== fileIn) { e.preventDefault(); fileIn.click(); } };
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } };
+fileIn.onchange = () => setFile(fileIn.files[0] || null);
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
+
+/* ---------- старт ---------- */
+(async function init() {
+  applyTheme(store.get('aiteke_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  chats = chats.filter(c => c && Array.isArray(c.messages));
+  await loadScenarios();
+  ensureChat(); renderAll(); setupMic();
+  showTab(store.get('aiteke_tab', 'chat'));
+  try {
+    const h = await (await fetch('/api/health')).json();
+    const b = $('#banner');
+    if (!h.laws) { b.className = 'banner warn'; b.textContent = t('emptyIndex'); b.hidden = false; }
+    else if (!h.llm_configured) { b.className = 'banner warn'; b.textContent = t('noKey'); b.hidden = false; }
+  } catch { /* офлайн */ }
+})();

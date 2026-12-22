@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Айтеке — ИИ-юрист Казахстана</title>
+<meta name="description" content="Айтеке отвечает на вопросы о законах Казахстана по тексту кодексов и показывает статью, на которую опирается.">
+<meta name="theme-color" content="#0A8FB0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A8FB0'/%3E%3Cpath d='M16 6v20M9 11h14M9 11l-3 8h6zM23 11l-3 8h6z' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5"/><circle cx="17" cy="9" r="2"/><path d="M3 20v-3a5 5 0 0 1 10 0v3M14 20v-2a4 4 0 0 1 7 0v2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M5 16v3M19 16v3"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9a3 3 0 0 0 5.3 1.9A3 3 0 0 0 14.7 10.9 3 3 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 0 0-2-2zM7 4a2 2 0 0 0-2 2v1h4M12 9h4M12 13h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12l14-7-5 14-2-6z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 17v3h16v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/></symbol>
+    <pattern id="orn" width="40" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M20 7c-4-6-9-6-11-1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M20 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M40 7c-4-6-9-6-11-1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M16 6v20M9 11h14M9 11l-3 8h6zM23 11l-3 8h6z"/></svg>
+      <div>
+        <div class="brand-name">Айтеке</div>
+        <div class="brand-sub" data-i18n="tagline">ИИ-юрист Казахстана</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <svg class="ornament" aria-hidden="true"><rect width="100%" height="14" fill="url(#orn)"/></svg>
+    <button class="btn-new" id="newChat"><svg><use href="#i-plus"/></svg><span data-i18n="newChat">Новый разговор</span></button>
+    <nav class="history" id="history" aria-label="История"></nav>
+    <div class="rail-foot">
+      <p class="rail-note" data-i18n="railNote">Справочная информация, не юридическая консультация.</p>
+      <button class="link-btn" id="clearAll"><svg><use href="#i-trash"/></svg><span data-i18n="clearAll">Очистить историю</span></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="chat" class="on"><svg><use href="#i-chat"/></svg><span data-i18n="tabChat">Консультация</span></button>
+        <button role="tab" data-tab="oracle"><svg><use href="#i-eye"/></svg><span data-i18n="tabOracle">Оракул</span></button>
+        <button role="tab" data-tab="doc"><svg><use href="#i-doc"/></svg><span data-i18n="tabDoc">Документ</span></button>
+        <button role="tab" data-tab="laws"><svg><use href="#i-book"/></svg><span data-i18n="tabLaws">Законы</span></button>
+      </div>
+      <div class="top-actions">
+        <div class="seg" role="group" aria-label="Язык">
+          <button data-lang="ru" class="on">РУС</button><button data-lang="kz">ҚАЗ</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="Тема"><svg><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <div class="stage">
+      <!-- ЧАТ -->
+      <section class="pane on" id="pane-chat">
+        <div class="scroll" id="chatScroll">
+          <div class="col" id="chatLog"></div>
+        </div>
+        <form class="composer" id="chatForm">
+          <div class="col composer-in">
+            <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-ph="chatPh" placeholder="Опиши ситуацию или задай вопрос…"></textarea>
+            <button type="button" class="icon-btn" id="micBtn" aria-label="Голосовой ввод" hidden><svg><use href="#i-mic"/></svg></button>
+            <button type="submit" class="send" id="chatSend" aria-label="Отправить"><svg><use href="#i-send"/></svg></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ОРАКУЛ -->
+      <section class="pane" id="pane-oracle">
+        <div class="scroll"><div class="col">
+          <h2 class="h2" data-i18n="oracleH">Оракул: разбор ситуации</h2>
+          <p class="lead" data-i18n="oracleLead">Опиши, что произошло, — кто, когда, что подписано, какие есть доказательства. Оракул оценит перспективы, риски и подскажет шаги. Процентов выигрыша он не обещает: статистики судебной практики у него нет.</p>
+          <textarea id="oracleInput" rows="7" maxlength="3500" data-i18n-ph="oraclePh" placeholder="Например: работаю 3 года по договору, вчера вручили уведомление о сокращении, но мою должность не сократили…"></textarea>
+          <div class="row"><button class="btn primary" id="oracleGo" data-i18n="oracleGo">Разобрать ситуацию</button><span class="muted" id="oracleCount"></span></div>
+          <div id="oracleOut"></div>
+        </div></div>
+      </section>
+
+      <!-- ДОКУМЕНТ -->
+      <section class="pane" id="pane-doc">
+        <div class="scroll"><div class="col">
+          <h2 class="h2" data-i18n="docH">Проверка документа</h2>
+          <p class="lead" data-i18n="docLead">Загрузи договор, приказ или претензию — PDF, DOCX, текст или фото. Я отмечу рискованные пункты и сверю их с нормами из базы.</p>
+          <label class="drop" id="drop" tabindex="0">
+            <input type="file" id="docFile" accept=".pdf,.docx,.txt,.md,image/png,image/jpeg,image/webp" hidden>
+            <svg><use href="#i-upload"/></svg>
+            <span id="dropText" data-i18n="drop">Перетащи файл сюда или нажми, чтобы выбрать</span>
+          </label>
+          <input class="field" id="docFocus" maxlength="500" data-i18n-ph="focusPh" placeholder="На что обратить внимание? (необязательно)">
+          <textarea id="docText" rows="5" maxlength="9000" data-i18n-ph="docTextPh" placeholder="Или вставь текст документа сюда"></textarea>
+          <div class="row"><button class="btn primary" id="docGo" data-i18n="docGo">Проверить документ</button></div>
+          <div id="docOut"></div>
+        </div></div>
+      </section>
+
+      <!-- ЗАКОНЫ -->
+      <section class="pane" id="pane-laws">
+        <div class="scroll"><div class="col">
+          <h2 class="h2" data-i18n="lawsH">Справочник норм</h2>
+          <p class="lead" data-i18n="lawsLead">Поиск по тексту загруженных кодексов. Можно написать слова («залог аренда») или номер: «ст. 52 трудовой».</p>
+          <form class="searchbar" id="findForm"><svg><use href="#i-search"/></svg><input id="findInput" maxlength="300" data-i18n-ph="findPh" placeholder="Что найти в законах?"><button class="btn" data-i18n="find">Найти</button></form>
+          <div id="findOut"></div>
+          <h3 class="h3" data-i18n="catalogH">В базе сейчас</h3>
+          <div id="catalog"></div>
+        </div></div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="norms" id="norms" aria-label="Нормы">
+    <div class="norms-head"><strong data-i18n="normsH">Нормы, на которые опирается ответ</strong><button class="icon-btn" id="normsClose" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+    <div class="norms-body" id="normsBody"></div>
+    <p class="norms-foot" data-i18n="normsFoot">Текст дословно из загруженных кодексов. Актуальность проверяйте на adilet.zan.kz.</p>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

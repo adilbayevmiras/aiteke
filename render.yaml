@@ -1,0 +1,11 @@
+# Render Blueprint: сервис собирается и обновляется автоматически при каждом push в GitHub.
+services:
+  - type: web
+    name: aiteke
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false   # значение вводишь вручную в панели Render, в репозиторий оно не попадает
