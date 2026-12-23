@@ -115,6 +115,20 @@ def _post(c, body, stream=False, kind="text"):
         return _post_models(c, body, found, stream)
 
 
+def search_terms(question, system_prompt):
+    """Маленькая быстрая модель переводит вопрос в юридические термины. Не вышло — ищем по вопросу как есть."""
+    c = cfg()
+    if c["mock"] or not c["key"] or os.environ.get("AITEKE_REWRITE") == "0":
+        return ""
+    body = _tune(_payload(c["fallback"] or c["model"], [{"role": "system", "content": system_prompt}, {"role": "user", "content": question[:600]}], 80, 0, False))
+    try:
+        r = requests.post(f"{c['base']}/chat/completions", json=body, timeout=6, headers={"Authorization": f"Bearer {c['key']}"})
+        r.raise_for_status()
+        return clean_response(r.json()["choices"][0]["message"]["content"] or "")[:200]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def chat(messages, max_tokens=900, temperature=0.2, model=None):
     c = cfg()
     if c["mock"]:

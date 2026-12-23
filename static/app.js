@@ -12,8 +12,8 @@ const T = {
     tagline: 'ИИ-юрист Казахстана', newChat: 'Новый разговор', clearAll: 'Очистить историю',
     railNote: 'Справочная информация, не юридическая консультация.',
     tabChat: 'Консультация', tabOracle: 'Оракул', tabDoc: 'Документ', tabLaws: 'Законы',
-    chatPh: 'Опиши ситуацию или задай вопрос…',
-    helloH: 'Спроси про закон — получишь статью, а не догадку', helloP: 'Отвечаю по тексту кодексов Казахстана и показываю дословную норму, на которую опираюсь. Если в базе ответа нет, так и скажу.',
+    chatPh: 'Задай вопрос о законе…',
+    helloH: 'Спроси про закон\u00a0— получишь статью, а не догадку', helloP: 'Отвечаю по тексту кодексов Казахстана и показываю дословную норму, на которую опираюсь. Если в базе ответа нет, так и скажу.',
     scenarios: 'Частые ситуации', toOracle: 'Оракул',
     oracleH: 'Оракул: разбор ситуации', oracleLead: 'Опиши, что произошло: кто, когда, что подписано, какие есть доказательства. Оракул оценит перспективы и риски и подскажет шаги. Процентов выигрыша он не обещает: статистики судебной практики у него нет.',
     oraclePh: 'Например: работаю 3 года по договору, вчера вручили уведомление о сокращении, но мою должность не сократили…', oracleGo: 'Разобрать ситуацию', oracleFollow: 'Дополнить ситуацию', oracleFollowPh: 'Что ещё важно? Новые факты, документы, ответ работодателя…',
@@ -28,14 +28,21 @@ const T = {
     noKey: 'Ключ модели не настроен (GROQ_API_KEY). Ответы не заработают, пока его нет в .env.',
     notFound: 'Ничего не найдено. Попробуй другие слова.', article: 'ст.', fragment: 'фрагмент', articles: 'статей', confirmClear: 'Удалить все разговоры на этом устройстве?',
     fileChosen: 'Файл', needInput: 'Загрузи файл или вставь текст.', oracleMin: 'Опиши ситуацию подробнее — хотя бы пару предложений.', analyzing: 'Читаю документ и сверяю с нормами…', oracleWorking: 'Анализирую ситуацию…',
-    mic: 'Говори…',
+    tabTools: 'Инструменты', toolsH: 'Инструменты', toolsLead: 'Калькуляторы считают по формулам из статей, без ИИ.',
+    dlH: 'Сроки по трудовому спору', dlKind: 'Какой спор', dlFire: 'Увольнение: в согласительную комиссию', dlCourt: 'Увольнение: в суд после комиссии', dlDirect: 'Увольнение: сразу в суд (комиссия не нужна)', dlOther: 'Другой трудовой спор',
+    dlDateFire: 'Когда вручили или отправили заказным письмом приказ', dlDateCourt: 'Когда вручили или отправили решение комиссии', dlDateOther: 'Когда ты узнал о нарушении', dlLast: 'Крайний срок', dlLeft: 'Осталось дней', dlPast: 'Срок прошёл.', dlRestore: 'Комиссия может восстановить срок, если причина пропуска уважительная.', dlLawyer: 'Обратись к юристу сразу.', dlSafe: 'Не откладывай на последний день. Медиация или отсутствие комиссии приостанавливают срок.', dlWage: 'По невыплаченной зарплате Конституционный суд допускает обращение в суд в пределах трёх лет.', dlNoTerm: 'Конституционный суд (постановление № 88-НП от 12.06.2026) признал трёхмесячный срок для этого случая не соответствующим Конституции. Точную дату я не назову: подавай как можно раньше и уточни срок у юриста.', art160: 'Текст ст. 160 ТК',
+    alH: 'Алименты на детей', alIncome: 'Доход родителя в месяц, тенге', alKids: 'Сколько детей', alMonth: 'в месяц', alShare1: 'четверть дохода', alShare2: 'треть дохода', alShare3: 'половина дохода', alNote: 'Это доли при взыскании через суд без соглашения. Суд может уменьшить или увеличить их.', art139: 'Текст ст. 139 Кодекса о семье',
+    mrpH: 'МРП в тенге', mrpCount: 'Сколько МРП', mrpYear: 'Год',
+    drH: 'Составить заявление', drKind: 'Какой документ', drSalary: 'Претензия о зарплате', drReinstate: 'В комиссию о восстановлении на работе', drGoods: 'Продавцу о браке', drRent: 'Арендодателю', drOther: 'Другое заявление', drPh: 'Что произошло, когда, чего ты хочешь добиться', drGo: 'Составить черновик', drNote: 'ФИО и адрес не вписывай: впишешь в готовый файл.', drWorking: 'Составляю черновик…', download: 'Скачать .doc', drCheck: 'Это черновик. Перед подачей заполни скобки и покажи юристу.',
+    mic: 'Говори…', privacy: 'ИИН, телефоны, карты и счета в тексте скрываются до отправки в модель. Фото уходит на распознавание как есть: закрой на нём личные данные.',
+    masked: 'Личные номера скрыты перед отправкой', ask: 'Спросить',
   },
   kz: {
     tagline: 'Қазақстанның ЖИ-заңгері', newChat: 'Жаңа әңгіме', clearAll: 'Тарихты тазалау',
     railNote: 'Анықтамалық ақпарат, заңгерлік кеңес емес.',
     tabChat: 'Кеңес', tabOracle: 'Оракул', tabDoc: 'Құжат', tabLaws: 'Заңдар',
-    chatPh: 'Жағдайды сипатта немесе сұрақ қой…',
-    helloH: 'Заң туралы сұра — болжам емес, бап аласың', helloP: 'Қазақстан кодекстерінің мәтіні бойынша жауап беремін және сүйенген нормамды сөзбе-сөз көрсетемін. Базада жауап болмаса, ашық айтамын.',
+    chatPh: 'Заң туралы сұрақ қой…',
+    helloH: 'Заң туралы сұра\u00a0— болжам емес, бап аласың', helloP: 'Қазақстан кодекстерінің мәтіні бойынша жауап беремін және сүйенген нормамды сөзбе-сөз көрсетемін. Базада жауап болмаса, ашық айтамын.',
     scenarios: 'Жиі кездесетін жағдайлар', toOracle: 'Оракул',
     oracleH: 'Оракул: жағдайды талдау', oracleLead: 'Не болғанын сипатта: кім, қашан, не қол қойылды, қандай дәлел бар. Оракул мүмкіндіктер мен тәуекелдерді бағалап, қадамдарды ұсынады. Жеңіс пайызын уәде етпейді: онда сот тәжірибесінің статистикасы жоқ.',
     oraclePh: 'Мысалы: 3 жыл шарт бойынша жұмыс істеймін, кеше қысқарту туралы хабарлама тапсырды, бірақ менің лауазымым қысқартылмаған…', oracleGo: 'Жағдайды талдау', oracleFollow: 'Жағдайды толықтыру', oracleFollowPh: 'Тағы не маңызды? Жаңа фактілер, құжаттар, жұмыс берушінің жауабы…',
@@ -50,7 +57,14 @@ const T = {
     noKey: 'Модель кілті бапталмаған (GROQ_API_KEY). .env файлына қоспайынша жауап жұмыс істемейді.',
     notFound: 'Ештеңе табылмады. Басқа сөздерді көріңіз.', article: 'бап', fragment: 'үзінді', articles: 'бап', confirmClear: 'Осы құрылғыдағы барлық әңгімелерді өшіру керек пе?',
     fileChosen: 'Файл', needInput: 'Файл жүктеңіз немесе мәтін қойыңыз.', oracleMin: 'Жағдайды толығырақ сипаттаңыз — кемінде екі сөйлем.', analyzing: 'Құжатты оқып, нормалармен салыстырудамын…', oracleWorking: 'Жағдайды талдап жатырмын…',
-    mic: 'Айтыңыз…',
+    tabTools: 'Құралдар', toolsH: 'Құралдар', toolsLead: 'Калькуляторлар баптардағы ережемен ЖИ-сіз есептейді.',
+    dlH: 'Еңбек дауы бойынша мерзімдер', dlKind: 'Қандай дау', dlFire: 'Жұмыстан шығару: келісу комиссиясына', dlCourt: 'Жұмыстан шығару: комиссиядан кейін сотқа', dlDirect: 'Жұмыстан шығару: бірден сотқа (комиссия қажет емес)', dlOther: 'Басқа еңбек дауы',
+    dlDateFire: 'Бұйрық қашан табыс етілді немесе тапсырысты хатпен жіберілді', dlDateCourt: 'Комиссия шешімі қашан табыс етілді немесе жіберілді', dlDateOther: 'Құқығыңыз бұзылғанын қашан білдіңіз', dlLast: 'Соңғы мерзім', dlLeft: 'Қалған күн', dlPast: 'Мерзім өтіп кетті.', dlRestore: 'Себебі дәлелді болса, комиссия мерзімді қалпына келтіре алады.', dlLawyer: 'Бірден заңгерге хабарласыңыз.', dlSafe: 'Соңғы күнге қалдырмаңыз. Медиация немесе комиссияның болмауы мерзімді тоқтата тұрады.', dlWage: 'Төленбеген жалақы бойынша Конституциялық Сот үш жыл шегінде сотқа жүгінуге жол береді.', dlNoTerm: 'Конституциялық Сот (12.06.2026 № 88-НҚ қаулысы) бұл жағдайдағы үш айлық мерзімді Конституцияға сәйкес емес деп таныды. Нақты күнді айтпаймын: мүмкіндігінше ертерек беріңіз және мерзімді заңгерден нақтылаңыз.', art160: 'ЕК 160-бабының мәтіні',
+    alH: 'Балаларға алимент', alIncome: 'Ата-ананың айлық табысы, теңге', alKids: 'Бала саны', alMonth: 'айына', alShare1: 'табыстың төрттен бірі', alShare2: 'табыстың үштен бірі', alShare3: 'табыстың жартысы', alNote: 'Бұл келісім болмағанда сот арқылы өндірілетін үлестер. Сот оларды азайтуы не көбейтуі мүмкін.', art139: 'Отбасы кодексінің 139-бабы',
+    mrpH: 'АЕК теңгемен', mrpCount: 'Неше АЕК', mrpYear: 'Жыл',
+    drH: 'Өтініш құрастыру', drKind: 'Қандай құжат', drSalary: 'Жалақы туралы талап-арыз', drReinstate: 'Жұмысқа қайта алу туралы комиссияға', drGoods: 'Сатушыға ақау туралы', drRent: 'Жалға берушіге', drOther: 'Басқа өтініш', drPh: 'Не болды, қашан, неге қол жеткізгіңіз келеді', drGo: 'Жобасын жасау', drNote: 'Аты-жөні мен мекенжайды жазбаңыз: дайын файлға жазасыз.', drWorking: 'Жобаны құрастырып жатырмын…', download: '.doc жүктеу', drCheck: 'Бұл жоба. Тапсырар алдында жақшаларды толтырып, заңгерге көрсетіңіз.',
+    mic: 'Айтыңыз…', privacy: 'Мәтіндегі ЖСН, телефон, карта мен шот нөмірлері модельге жіберілмес бұрын жасырылады. Фото танылуға сол күйі жіберіледі: ондағы жеке деректерді жабыңыз.',
+    masked: 'Жіберер алдында жасырылған жеке нөмірлер', ask: 'Сұрау',
   },
 };
 
@@ -146,11 +160,20 @@ function msgEl(m, idx) {
   el.dataset.idx = idx;
   return el;
 }
+/* шанырак: свод юрты. Каждая линия прорисовывается по очереди. */
+function shanyrak() {
+  const at = (r, i) => `${(120 + r * Math.cos(i * Math.PI / 16)).toFixed(1)} ${(120 + r * Math.sin(i * Math.PI / 16)).toFixed(1)}`;
+  const rays = Array.from({ length: 32 }, (_, i) => `<path class="ray" pathLength="1" d="M${at(84, i)}L${at(i % 2 ? 102 : 116, i)}"/>`).join('');
+  const h = [-22, 0, 22].map(o => `<path class="bar" pathLength="1" d="M${54 - Math.abs(o) / 6} ${120 + o}Q120 ${82 + o} ${186 + Math.abs(o) / 6} ${120 + o}"/>`).join('');
+  const v = [-22, 0, 22].map(o => `<path class="bar" pathLength="1" d="M${120 + o} ${54 - Math.abs(o) / 6}Q${82 + o} 120 ${120 + o} ${186 + Math.abs(o) / 6}"/>`).join('');
+  return `<svg class="shanyrak" viewBox="0 0 240 240" aria-hidden="true">${rays}<circle class="rim" pathLength="1" cx="120" cy="120" r="72"/><circle class="rim thin" pathLength="1" cx="120" cy="120" r="80"/>${h}${v}</svg>`;
+}
 function renderHello(log) {
   const sc = scenarios.map(s => `<button class="sc" type="button" data-sc="${s.id}"><svg><use href="#i-${s.icon}"/></svg><span><b>${esc(s.title[lang])}</b><small>${esc(s.hint[lang])}</small></span>${s.mode === 'oracle' ? `<span class="tag">${esc(t('toOracle'))}</span>` : ''}</button>`).join('');
-  log.innerHTML = `<div class="hello"><h1>${esc(t('helloH'))}</h1><svg class="rule" aria-hidden="true"><rect width="100%" height="14" fill="url(#orn)"/></svg><p>${esc(t('helloP'))}</p></div>
-    <h3 class="h3">${esc(t('scenarios'))}</h3><div class="sc-list">${sc}</div>`;
+  log.innerHTML = `<div class="hello">${shanyrak()}<h1>${esc(t('helloH'))}</h1><p>${esc(t('helloP'))}</p><p class="hello-stat" id="helloStat">${esc(statText)}</p></div>
+    <h2 class="h3">${esc(t('scenarios'))}</h2><div class="sc-list">${sc}</div>`;
 }
+let statText = '';
 function renderChat() {
   const log = $('#chatLog'), c = cur();
   log.innerHTML = '';
@@ -204,7 +227,7 @@ async function sendChat(text, retryOf) {
           if (ev.type === 'sources') { ai.sources = ev.sources; }
           else if (ev.type === 'delta') { ai.content += ev.text; bubble.innerHTML = md(ai.content); scrollDown(); }
           else if (ev.type === 'error') throw new Error(ev.message);
-          else if (ev.type === 'done') { disclaimer = ev.disclaimer || ''; if (ev.cited && ev.cited.length) ai.sources = ai.sources.filter(x => ev.cited.includes(x.n)); }
+          else if (ev.type === 'done') { if (ev.warning) ai.content += `\n\n${ev.warning}`; disclaimer = ev.disclaimer || ''; if (ev.cited && ev.cited.length) ai.sources = ai.sources.filter(x => ev.cited.includes(x.n)); }
         }
       }
       if (disclaimer && !/Это справочная информация|Бұл анықтамалық ақпарат/.test(ai.content.slice(-400))) ai.content += `\n\n_${disclaimer}_`;
@@ -220,9 +243,11 @@ async function sendChat(text, retryOf) {
 }
 
 /* ---------- панель норм ---------- */
+/* В PDF строки разорваны посреди фразы: склеиваем, сохраняя пункты и части статьи. Слова не меняются. */
+const reflow = s => s.replace(/\n(?!\s*(?:\d+(?:-\d+)?[.)]\s|Статья\s|\d+(?:-\d+)?-бап|Примечани|Ескерт|Сноска))/g, ' ');
 function openNorms(srcs, focusN, show = true) {
   const body = $('#normsBody');
-  body.innerHTML = srcs.map(s => `<div class="norm" id="norm-${s.n}"><h4>${esc(srcLabel(s))}${s.title ? '. ' + esc(s.title) : ''}</h4><div class="t">[${s.n}] ${esc(s.law)}</div><pre>${esc(s.text)}</pre></div>`).join('');
+  body.innerHTML = srcs.map(s => `<div class="norm" id="norm-${s.n}"><h4>${esc(srcLabel(s))}${s.title ? '. ' + esc(s.title) : ''}</h4><div class="t">[${s.n}] ${esc(s.law)}</div><pre>${esc(reflow(s.text))}</pre></div>`).join('');
   if (show) $('.shell').classList.add('norms-open');
   if (focusN) {
     const n = $('#norm-' + focusN);
@@ -251,6 +276,7 @@ function resultCard(html, sources) {
   ${sources && sources.length ? `<button class="act" data-a="norms" type="button"><svg><use href="#i-book"/></svg>${esc(t('showNorms'))}</button>` : ''}
   <button class="act" data-a="print" type="button"><svg><use href="#i-print"/></svg>${esc(t('print'))}</button></div></div>`;
 }
+const maskedNote = j => (j.masked ? `<p class="masked">${esc(t('masked'))}: ${Number(j.masked)}</p>` : '');
 async function post(url, body, isForm) {
   const r = await fetch(url, { method: 'POST', headers: isForm ? undefined : { 'Content-Type': 'application/json' }, body: isForm ? body : JSON.stringify(body) });
   const j = await r.json().catch(() => ({ error: t('errNet') }));
@@ -268,7 +294,7 @@ async function runOracle(extra) {
     const sit = extra ? oracleSit + '\n\n+ ' + extra : text;
     const j = await post('/api/oracle', { situation: sit, lang, prev_analysis: extra ? oracleLast : '' });
     oracleSit = sit; oracleLast = j.analysis;
-    out.innerHTML = resultCard(j.analysis, j.sources) + `<div class="followup"><h3 class="h3">${esc(t('oracleFollow'))}</h3><textarea id="oracleExtra" rows="3" placeholder="${esc(t('oracleFollowPh'))}"></textarea><div class="row"><button class="btn" id="oracleMore" type="button">${esc(t('oracleFollow'))}</button><button class="btn" id="oracleChat" type="button">${esc(t('toChat'))}</button></div></div>`;
+    out.innerHTML = maskedNote(j) + resultCard(j.analysis, j.sources) + `<div class="followup"><h3 class="h3">${esc(t('oracleFollow'))}</h3><textarea id="oracleExtra" rows="3" placeholder="${esc(t('oracleFollowPh'))}"></textarea><div class="row"><button class="btn" id="oracleMore" type="button">${esc(t('oracleFollow'))}</button><button class="btn" id="oracleChat" type="button">${esc(t('toChat'))}</button></div></div>`;
     $('.result', out)._src = j.sources;
     $('#oracleMore').onclick = () => { const v = $('#oracleExtra').value.trim(); if (v) runOracle(v); };
     $('#oracleChat').onclick = () => { const c = newChat(); c.title = text.slice(0, 48); showTab('chat'); renderAll(); $('#chatInput').value = text; $('#chatInput').focus(); };
@@ -295,7 +321,7 @@ async function runDoc() {
   out.innerHTML = `<div class="result"><span class="dots"><i></i><i></i><i></i></span> <span class="muted">${esc(t('analyzing'))}</span></div>`;
   try {
     const j = await post('/api/analyze', fd, true);
-    out.innerHTML = resultCard(j.analysis, j.sources);
+    out.innerHTML = maskedNote(j) + resultCard(j.analysis, j.sources);
     $('.result', out)._src = j.sources;
   } catch (e) { out.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   btn.disabled = false;
@@ -316,8 +342,65 @@ async function runFind(q) {
   try {
     const j = await (await fetch('/api/find?lang=' + lang + '&q=' + encodeURIComponent(q))).json();
     if (j.error) throw new Error(j.error);
-    out.innerHTML = j.results.length ? j.results.map(r => `<div class="hit"><h4>${esc(r.law)}, ${r.article ? esc(t('article')) + ' ' + esc(r.article) : esc(t('fragment'))}${r.title ? '. ' + esc(r.title) : ''}</h4><pre>${esc(r.text)}</pre></div>`).join('') : `<div class="empty">${esc(t('notFound'))}</div>`;
+    out.innerHTML = j.results.length ? j.results.map(r => `<div class="hit"><h4>${esc(r.law)}, ${r.article ? esc(t('article')) + ' ' + esc(r.article) : esc(t('fragment'))}${r.title ? '. ' + esc(r.title) : ''}</h4><pre>${esc(reflow(r.text))}</pre></div>`).join('') : `<div class="empty">${esc(t('notFound'))}</div>`;
   } catch (e) { out.innerHTML = `<div class="err">${esc(e.message || t('errNet'))}</div>`; }
+}
+
+/* ---------- калькуляторы: только то, что прямо написано в статьях ---------- */
+/* ст. 174 ГК: то же число последнего месяца, а если такого нет — последний день месяца */
+function addMonths(d, n) {
+  const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
+  return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
+}
+const money = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+function calcDeadline() {
+  const kind = $('#dlKind').value, out = $('#dlOut'), v = $('#dlDate').value;
+  const direct = kind === 'direct';
+  $('#dlDate').hidden = direct; $('#dlDateLabel').hidden = direct;
+  $('#dlDateLabel').textContent = t(kind === 'court' ? 'dlDateCourt' : kind === 'other' ? 'dlDateOther' : 'dlDateFire');
+  if (direct) { out.innerHTML = `<p>${esc(t('dlNoTerm'))}</p>`; return; }
+  if (!v) { out.innerHTML = ''; return; }
+  const [y, m, d] = v.split('-').map(Number);
+  const end = addMonths(new Date(y, m - 1, d), { fire: 1, court: 2, other: 12 }[kind]);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const left = Math.round((end - now) / 864e5);
+  const tail = left < 0 ? `${t('dlPast')} ${t(kind === 'fire' ? 'dlRestore' : 'dlLawyer')}` : `${t('dlLeft')}: ${left}. ${t('dlSafe')}`;
+  out.innerHTML = `<p class="calc-big${left < 0 ? ' late' : ''}">${esc(t('dlLast'))}: ${end.toLocaleDateString('ru-RU')}</p><p>${esc(tail)}</p>${kind === 'other' ? `<p>${esc(t('dlWage'))}</p>` : ''}`;
+}
+function calcAlimony() {
+  const income = Number($('#alIncome').value), kids = Number($('#alKids').value);
+  $('#alOut').innerHTML = income > 0 ? `<p class="calc-big">${money(income / [0, 4, 3, 2][kids])} ${esc(t('alMonth'))}</p><p>${esc(t('alShare' + kids))}. ${esc(t('alNote'))}</p>` : '';
+}
+function calcMrp() {
+  const n = Number($('#mrpCount').value);
+  $('#mrpOut').innerHTML = n > 0 ? `<p class="calc-big">${money(n * Number($('#mrpYear').value))}</p>` : '';
+}
+async function showArticle(law, art) {
+  try {
+    const j = await (await fetch(`/api/article?law=${law}_${lang === 'kz' ? 'kaz' : 'rus'}&n=${art}`)).json();
+    if (!j.results.length) return;
+    openNorms([{ ...j.results[0], n: 1, text: j.results.map(r => r.text).join('\n') }], null, true);
+  } catch { /* офлайн */ }
+}
+async function runDraft() {
+  const text = $('#drText').value.trim(), out = $('#drOut'), btn = $('#drGo');
+  if (text.length < 20) { out.innerHTML = `<div class="err">${esc(t('oracleMin'))}</div>`; return; }
+  btn.disabled = true;
+  out.innerHTML = `<div class="result"><span class="dots"><i></i><i></i><i></i></span> <span class="muted">${esc(t('drWorking'))}</span></div>`;
+  try {
+    const j = await post('/api/draft', { situation: text, kind: $('#drKind').value, lang });
+    out.innerHTML = `${maskedNote(j)}<div class="result"><p class="muted">${esc(t('drCheck'))}</p>${j.warning ? `<p class="err">${esc(j.warning)}</p>` : ''}<div class="md doc">${esc(j.draft)}</div>${sourcesHtml(j.sources)}
+      <div class="acts"><button class="act" data-a="copy" type="button"><svg><use href="#i-copy"/></svg>${esc(t('copy'))}</button><button class="act" id="drSave" type="button"><svg><use href="#i-doc"/></svg>${esc(t('download'))}</button></div></div>`;
+    $('.result', out)._src = j.sources;
+    $('#drSave').onclick = () => {
+      const html = `<html><head><meta charset="utf-8"></head><body style="font:14pt 'Times New Roman';white-space:pre-wrap">${esc(j.draft).replace(/\n/g, '<br>')}</body></html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' }));
+      a.download = j.title + '.doc'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+  } catch (e) { out.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  btn.disabled = false;
 }
 
 /* ---------- язык, тема, мобильное меню ---------- */
@@ -327,6 +410,7 @@ function applyLang() {
   $$('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
   $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   setFile(docFile);
+  calcDeadline(); calcAlimony(); calcMrp();
   store.set('aiteke_lang', lang);
 }
 function applyTheme(th) {
@@ -409,6 +493,13 @@ fileIn.onchange = () => setFile(fileIn.files[0] || null);
 ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
 
+$('#dlKind').onchange = $('#dlDate').oninput = calcDeadline;
+$('#alIncome').oninput = $('#alKids').onchange = calcAlimony;
+$('#mrpCount').oninput = $('#mrpYear').onchange = calcMrp;
+$('#mrpYear').selectedIndex = new Date().getFullYear() >= 2027 ? 1 : 0;
+$('#drGo').onclick = runDraft;
+$$('.act[data-art]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); showArticle(b.dataset.law, b.dataset.art); }));
+
 /* ---------- старт ---------- */
 (async function init() {
   applyTheme(store.get('aiteke_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -419,6 +510,8 @@ drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) s
   try {
     const h = await (await fetch('/api/health')).json();
     const b = $('#banner');
+    const counts = () => { statText = lang === 'kz' ? `Базада ${h.laws} кодекс пен заң, ${h.fragments.toLocaleString('ru-RU')} үзінді` : `В базе ${h.laws} кодексов и законов, ${h.fragments.toLocaleString('ru-RU')} фрагментов`; const n = $('#helloStat'); if (n) n.textContent = statText; };
+    if (h.laws) { counts(); $$('.seg button').forEach(x => x.addEventListener('click', counts)); }
     if (!h.laws) { b.className = 'banner warn'; b.textContent = t('emptyIndex'); b.hidden = false; }
     else if (!h.llm_configured) { b.className = 'banner warn'; b.textContent = t('noKey'); b.hidden = false; }
   } catch { /* офлайн */ }

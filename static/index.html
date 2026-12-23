@@ -2,20 +2,21 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Айтеке — ИИ-юрист Казахстана</title>
 <meta name="description" content="Айтеке отвечает на вопросы о законах Казахстана по тексту кодексов и показывает статью, на которую опирается.">
-<meta name="theme-color" content="#0A8FB0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A8FB0'/%3E%3Cpath d='M16 6v20M9 11h14M9 11l-3 8h6zM23 11l-3 8h6z' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#082F4D">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="sprite" aria-hidden="true">
   <defs>
+    <symbol id="i-tools" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
@@ -43,8 +44,8 @@
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/></symbol>
     <pattern id="orn" width="40" height="14" patternUnits="userSpaceOnUse">
-      <path d="M0 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M20 7c-4-6-9-6-11-1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
-      <path d="M20 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M40 7c-4-6-9-6-11-1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M0 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M20 7c-4-6-9-6-11-1.5" fill="none" stroke="#f0c45a" stroke-width="1.1"/>
+      <path d="M20 7c4-6 9-6 11-1.5 1.5 3.5-1 5.5-3 4.5M40 7c-4-6-9-6-11-1.5" fill="none" stroke="#f0c45a" stroke-width="1.1"/>
     </pattern>
   </defs>
 </svg>
@@ -52,17 +53,17 @@
 <div class="shell">
   <aside class="rail" id="rail">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M16 6v20M9 11h14M9 11l-3 8h6zM23 11l-3 8h6z"/></svg>
+      <img class="mark" src="icon.svg" alt="" width="42" height="42">
       <div>
         <div class="brand-name">Айтеке</div>
         <div class="brand-sub" data-i18n="tagline">ИИ-юрист Казахстана</div>
       </div>
       <button class="icon-btn rail-close" id="railClose" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
     </div>
-    <svg class="ornament" aria-hidden="true"><rect width="100%" height="14" fill="url(#orn)"/></svg>
     <button class="btn-new" id="newChat"><svg><use href="#i-plus"/></svg><span data-i18n="newChat">Новый разговор</span></button>
     <nav class="history" id="history" aria-label="История"></nav>
     <div class="rail-foot">
+      <svg class="ornament" aria-hidden="true"><rect width="100%" height="14" fill="url(#orn)"/></svg>
       <p class="rail-note" data-i18n="railNote">Справочная информация, не юридическая консультация.</p>
       <button class="link-btn" id="clearAll"><svg><use href="#i-trash"/></svg><span data-i18n="clearAll">Очистить историю</span></button>
     </div>
@@ -76,6 +77,7 @@
         <button role="tab" data-tab="chat" class="on"><svg><use href="#i-chat"/></svg><span data-i18n="tabChat">Консультация</span></button>
         <button role="tab" data-tab="oracle"><svg><use href="#i-eye"/></svg><span data-i18n="tabOracle">Оракул</span></button>
         <button role="tab" data-tab="doc"><svg><use href="#i-doc"/></svg><span data-i18n="tabDoc">Документ</span></button>
+        <button role="tab" data-tab="tools"><svg><use href="#i-tools"/></svg><span data-i18n="tabTools">Инструменты</span></button>
         <button role="tab" data-tab="laws"><svg><use href="#i-book"/></svg><span data-i18n="tabLaws">Законы</span></button>
       </div>
       <div class="top-actions">
@@ -96,7 +98,7 @@
         </div>
         <form class="composer" id="chatForm">
           <div class="col composer-in">
-            <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-ph="chatPh" placeholder="Опиши ситуацию или задай вопрос…"></textarea>
+            <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-ph="chatPh" placeholder="Задай вопрос о законе…"></textarea>
             <button type="button" class="icon-btn" id="micBtn" aria-label="Голосовой ввод" hidden><svg><use href="#i-mic"/></svg></button>
             <button type="submit" class="send" id="chatSend" aria-label="Отправить"><svg><use href="#i-send"/></svg></button>
           </div>
@@ -127,7 +129,66 @@
           <input class="field" id="docFocus" maxlength="500" data-i18n-ph="focusPh" placeholder="На что обратить внимание? (необязательно)">
           <textarea id="docText" rows="5" maxlength="9000" data-i18n-ph="docTextPh" placeholder="Или вставь текст документа сюда"></textarea>
           <div class="row"><button class="btn primary" id="docGo" data-i18n="docGo">Проверить документ</button></div>
+          <p class="privacy" data-i18n="privacy">ИИН, телефоны, карты и счета в тексте скрываются до отправки в модель. Фото уходит на распознавание как есть: закрой на нём личные данные.</p>
           <div id="docOut"></div>
+        </div></div>
+      </section>
+
+      <!-- ИНСТРУМЕНТЫ -->
+      <section class="pane" id="pane-tools">
+        <div class="scroll"><div class="col">
+          <h2 class="h2" data-i18n="toolsH">Инструменты</h2>
+          <p class="lead" data-i18n="toolsLead">Калькуляторы считают по формулам из статей, без ИИ.</p>
+
+          <div class="tool">
+            <h3 data-i18n="dlH">Сроки по трудовому спору</h3>
+            <label data-i18n="dlKind">Какой спор</label>
+            <select class="field" id="dlKind">
+              <option value="fire" data-i18n="dlFire">Увольнение: в согласительную комиссию</option>
+              <option value="court" data-i18n="dlCourt">Увольнение: в суд после комиссии</option>
+              <option value="direct" data-i18n="dlDirect">Увольнение: сразу в суд (комиссия не нужна)</option>
+              <option value="other" data-i18n="dlOther">Другой трудовой спор</option>
+            </select>
+            <label id="dlDateLabel" for="dlDate"></label>
+            <input class="field" type="date" id="dlDate">
+            <div class="calc-out" id="dlOut" aria-live="polite"></div>
+            <button class="act" type="button" data-law="trudovoy" data-art="160"><svg><use href="#i-book"/></svg><span data-i18n="art160">Текст ст. 160 ТК</span></button>
+          </div>
+
+          <div class="tool">
+            <h3 data-i18n="alH">Алименты на детей</h3>
+            <label for="alIncome" data-i18n="alIncome">Доход родителя в месяц, тенге</label>
+            <input class="field" type="number" min="0" step="1000" inputmode="numeric" id="alIncome">
+            <label for="alKids" data-i18n="alKids">Сколько детей</label>
+            <select class="field" id="alKids"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select>
+            <div class="calc-out" id="alOut" aria-live="polite"></div>
+            <button class="act" type="button" data-law="semya" data-art="139"><svg><use href="#i-book"/></svg><span data-i18n="art139">Текст ст. 139 Кодекса о семье</span></button>
+          </div>
+
+          <div class="tool">
+            <h3 data-i18n="mrpH">МРП в тенге</h3>
+            <label for="mrpCount" data-i18n="mrpCount">Сколько МРП</label>
+            <input class="field" type="number" min="0" inputmode="numeric" id="mrpCount">
+            <label for="mrpYear" data-i18n="mrpYear">Год</label>
+            <select class="field" id="mrpYear"><option value="4325">2026</option><option value="4693">2027</option></select>
+            <div class="calc-out" id="mrpOut" aria-live="polite"></div>
+          </div>
+
+          <div class="tool">
+            <h3 data-i18n="drH">Составить заявление</h3>
+            <label for="drKind" data-i18n="drKind">Какой документ</label>
+            <select class="field" id="drKind">
+              <option value="salary" data-i18n="drSalary">Претензия о зарплате</option>
+              <option value="reinstate" data-i18n="drReinstate">В комиссию о восстановлении на работе</option>
+              <option value="goods" data-i18n="drGoods">Продавцу о браке</option>
+              <option value="rent" data-i18n="drRent">Арендодателю</option>
+              <option value="other" data-i18n="drOther">Другое заявление</option>
+            </select>
+            <textarea id="drText" rows="5" maxlength="2500" data-i18n-ph="drPh"></textarea>
+            <div class="row"><button class="btn primary" id="drGo" type="button" data-i18n="drGo">Составить черновик</button></div>
+            <p class="privacy" data-i18n="drNote">ФИО и адрес не вписывай: впишешь в готовый файл.</p>
+            <div id="drOut"></div>
+          </div>
         </div></div>
       </section>
 

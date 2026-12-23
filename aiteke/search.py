@@ -148,6 +148,47 @@ class Index:
             ids.extend(same[:3])
         return ids
 
+    def smart_search(self, query, lang, extra_terms="", k=6, max_chars=7000):
+        """Поиск по вопросу и (если есть) по юридическим терминам, затем верхние статьи целиком."""
+        ranked, score = {}, {}
+        queries = [query] + ([f"{query} {extra_terms}"] if extra_terms else [])
+        for q in queries:
+            for pos, r in enumerate(self.search(q, lang, k=k + 2, max_chars=10**6)):
+                key = (r["law_id"], r["article"], None if r["article"] else r["text"][:60])
+                ranked.setdefault(key, r)
+                score[key] = score.get(key, 0) + 1 / (10 + pos)
+        out, total = [], 0
+        for n, key in enumerate(sorted(score, key=score.get, reverse=True)):
+            if len(out) >= k:
+                break
+            r = dict(ranked[key])
+            if r["article"] and n < 3:
+                r["text"] = self.full_article(r["law_id"], r["article"], 3600 if n == 0 else 2400)
+            r["text"] = r["text"][: 3600]
+            if out and total + len(r["text"]) > max_chars:
+                continue
+            total += len(r["text"])
+            out.append(r)
+        return out
+
+    def full_article(self, law_id, article, limit):
+        """Длинная статья разрезана на части: собираем по порядку, чтобы не потерять сроки и исключения."""
+        parts = [self.docs[i] for i in self.by_article.get(article, []) if self.docs[i]["law"] == law_id]
+        text = "\n".join(p["text"] for p in parts)
+        if len(text) <= limit:
+            return text
+        cut = text.rfind("\n", 0, limit)
+        return text[: cut if cut > limit // 2 else limit] + "\n[статья приведена не полностью]"
+
+    def unverified_refs(self, answer, sources):
+        """Номера статей из ответа, которых нет ни в одном из найденных источников."""
+        def nums(t):
+            return [m.group(1) for m in ART_REF.finditer(t)] + [m.group(1) for m in ART_REF_KZ.finditer(t)]
+        allowed = {s["article"] for s in sources if s.get("article")}
+        for s in sources:
+            allowed.update(nums(s["text"]))
+        return sorted(set(nums(answer)) - allowed)
+
     def lookup(self, law_id, article):
         return [self._public(i, 0) for i in self.by_article.get(article, []) if self.docs[i]["law"] == law_id]
 

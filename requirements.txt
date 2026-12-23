@@ -1,5 +1,5 @@
 flask>=3.0,<4
-gunicorn>=22.0
+gunicorn>=23.0
 python-dotenv>=1.0
-pypdf>=4.0
-requests>=2.31
+pypdf>=6.1
+requests>=2.32
