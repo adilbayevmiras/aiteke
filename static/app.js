@@ -34,6 +34,8 @@ const T = {
     alH: 'Алименты на детей', alIncome: 'Доход родителя в месяц, тенге', alKids: 'Сколько детей', alMonth: 'в месяц', alShare1: 'четверть дохода', alShare2: 'треть дохода', alShare3: 'половина дохода', alNote: 'Это доли при взыскании через суд без соглашения. Суд может уменьшить или увеличить их.', art139: 'Текст ст. 139 Кодекса о семье',
     mrpH: 'МРП в тенге', mrpCount: 'Сколько МРП', mrpYear: 'Год',
     drH: 'Составить заявление', drKind: 'Какой документ', drSalary: 'Претензия о зарплате', drReinstate: 'В комиссию о восстановлении на работе', drGoods: 'Продавцу о браке', drRent: 'Арендодателю', drOther: 'Другое заявление', drPh: 'Что произошло, когда, чего ты хочешь добиться', drGo: 'Составить черновик', drNote: 'ФИО и адрес не вписывай: впишешь в готовый файл.', drWorking: 'Составляю черновик…', download: 'Скачать .doc', drCheck: 'Это черновик. Перед подачей заполни скобки и покажи юристу.',
+    howH: 'Как это работает', how1: 'Находит статьи', how1t: 'Ищет по тексту кодексов нормы, подходящие к твоему вопросу.', how2: 'Отвечает по ним', how2t: 'Пишет простыми словами и помечает, на какую статью опирается.', how3: 'Даёт проверить', how3t: 'Открой статью рядом с ответом и прочитай дословный текст.',
+    examples: ['Меня уволили без предупреждения. Что делать?', 'Как подать на алименты?', 'Магазин не принимает бракованный товар', 'Не платят зарплату второй месяц'],
     mic: 'Говори…', privacy: 'ИИН, телефоны, карты и счета в тексте скрываются до отправки в модель. Фото уходит на распознавание как есть: закрой на нём личные данные.',
     masked: 'Личные номера скрыты перед отправкой', ask: 'Спросить',
   },
@@ -63,6 +65,8 @@ const T = {
     alH: 'Балаларға алимент', alIncome: 'Ата-ананың айлық табысы, теңге', alKids: 'Бала саны', alMonth: 'айына', alShare1: 'табыстың төрттен бірі', alShare2: 'табыстың үштен бірі', alShare3: 'табыстың жартысы', alNote: 'Бұл келісім болмағанда сот арқылы өндірілетін үлестер. Сот оларды азайтуы не көбейтуі мүмкін.', art139: 'Отбасы кодексінің 139-бабы',
     mrpH: 'АЕК теңгемен', mrpCount: 'Неше АЕК', mrpYear: 'Жыл',
     drH: 'Өтініш құрастыру', drKind: 'Қандай құжат', drSalary: 'Жалақы туралы талап-арыз', drReinstate: 'Жұмысқа қайта алу туралы комиссияға', drGoods: 'Сатушыға ақау туралы', drRent: 'Жалға берушіге', drOther: 'Басқа өтініш', drPh: 'Не болды, қашан, неге қол жеткізгіңіз келеді', drGo: 'Жобасын жасау', drNote: 'Аты-жөні мен мекенжайды жазбаңыз: дайын файлға жазасыз.', drWorking: 'Жобаны құрастырып жатырмын…', download: '.doc жүктеу', drCheck: 'Бұл жоба. Тапсырар алдында жақшаларды толтырып, заңгерге көрсетіңіз.',
+    howH: 'Қалай жұмыс істейді', how1: 'Баптарды табады', how1t: 'Сұрағыңызға сәйкес нормаларды кодекстер мәтінінен іздейді.', how2: 'Солар бойынша жауап береді', how2t: 'Қарапайым тілмен жазып, қай бапқа сүйенгенін белгілейді.', how3: 'Тексеруге мүмкіндік береді', how3t: 'Жауаптың жанынан бапты ашып, сөзбе-сөз мәтінін оқыңыз.',
+    examples: ['Мені ескертусіз жұмыстан шығарды. Не істеймін?', 'Алиментке қалай арыз беремін?', 'Дүкен ақаулы тауарды қабылдамайды', 'Екі ай жалақы төлемеді'],
     mic: 'Айтыңыз…', privacy: 'Мәтіндегі ЖСН, телефон, карта мен шот нөмірлері модельге жіберілмес бұрын жасырылады. Фото танылуға сол күйі жіберіледі: ондағы жеке деректерді жабыңыз.',
     masked: 'Жіберер алдында жасырылған жеке нөмірлер', ask: 'Сұрау',
   },
@@ -170,14 +174,45 @@ function shanyrak() {
 }
 function renderHello(log) {
   const sc = scenarios.map(s => `<button class="sc" type="button" data-sc="${s.id}"><svg><use href="#i-${s.icon}"/></svg><span><b>${esc(s.title[lang])}</b><small>${esc(s.hint[lang])}</small></span>${s.mode === 'oracle' ? `<span class="tag">${esc(t('toOracle'))}</span>` : ''}</button>`).join('');
-  log.innerHTML = `<div class="hello">${shanyrak()}<h1>${esc(t('helloH'))}</h1><p>${esc(t('helloP'))}</p><p class="hello-stat" id="helloStat">${esc(statText)}</p></div>
-    <h2 class="h3">${esc(t('scenarios'))}</h2><div class="sc-list">${sc}</div>`;
+  log.innerHTML = `<section class="hero"><canvas class="sky" aria-hidden="true"></canvas>
+      <div class="hero-in"><h1>${esc(t('helloH'))}</h1><p>${esc(t('helloP'))}</p>
+        <form class="ask" id="heroForm"><input id="heroInput" maxlength="2000" autocomplete="off" aria-label="${esc(t('chatPh'))}" placeholder="${esc(t('chatPh'))}"><button type="submit">${esc(t('ask'))}<svg><use href="#i-send"/></svg></button></form>
+        <p class="hello-stat" id="helloStat">${esc(statText)}</p></div></section>
+    <div class="home-body"><h2 class="h2">${esc(t('scenarios'))}</h2><div class="sc-list">${sc}</div>
+      <h2 class="h2">${esc(t('howH'))}</h2><ol class="how">${[1, 2, 3].map(i => `<li><b>${esc(t('how' + i))}</b><span>${esc(t('how' + i + 't'))}</span></li>`).join('')}</ol></div>`;
+  Scene.start($('.sky', log));
+  $('#heroForm').onsubmit = e => { e.preventDefault(); const v = $('#heroInput').value.trim(); if (v) sendChat(v); else $('#heroInput').focus(); };
+  cycleExamples($('#heroInput'));
+  $$('.sc', log).forEach((b, i) => {
+    b.style.setProperty('--i', i);
+    b.onpointermove = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', `${e.clientX - r.left}px`); b.style.setProperty('--y', `${e.clientY - r.top}px`); };
+  });
+}
+/* в пустом поле печатаются примеры вопросов */
+let typer = 0;
+function cycleExamples(input) {
+  clearTimeout(typer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const list = t('examples');
+  let q = 0, n = 0, dir = 1;
+  const tick = () => {
+    if (!input.isConnected) return;
+    n += dir;
+    input.placeholder = list[q].slice(0, n) || ' ';
+    let wait = dir > 0 ? 55 : 22;
+    if (n >= list[q].length) { dir = -1; wait = 2200; } else if (n <= 0) { dir = 1; q = (q + 1) % list.length; wait = 350; }
+    typer = setTimeout(tick, wait);
+  };
+  typer = setTimeout(tick, 2600);
 }
 let statText = '';
 function renderChat() {
   const log = $('#chatLog'), c = cur();
   log.innerHTML = '';
-  if (!c || !c.messages.length) { renderHello(log); return; }
+  const home = !c || !c.messages.length;
+  $('#pane-chat').classList.toggle('home', home);
+  if (home) { renderHello(log); $('#chatScroll').scrollTop = 0; return; }
+  Scene.stop();
   c.messages.forEach((m, i) => log.append(msgEl(m, i)));
   scrollDown(true);
 }
@@ -352,6 +387,7 @@ function addMonths(d, n) {
   const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
   return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
 }
+const ring = (part, label, late) => `<svg class="ring${late ? ' late' : ''}" viewBox="0 0 120 120" role="img" aria-label="${esc(label)}"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${(part * 100).toFixed(1)} 100"/><text x="60" y="68">${esc(label)}</text></svg>`;
 const money = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
 function calcDeadline() {
   const kind = $('#dlKind').value, out = $('#dlOut'), v = $('#dlDate').value;
@@ -365,11 +401,12 @@ function calcDeadline() {
   const now = new Date(); now.setHours(0, 0, 0, 0);
   const left = Math.round((end - now) / 864e5);
   const tail = left < 0 ? `${t('dlPast')} ${t(kind === 'fire' ? 'dlRestore' : 'dlLawyer')}` : `${t('dlLeft')}: ${left}. ${t('dlSafe')}`;
-  out.innerHTML = `<p class="calc-big${left < 0 ? ' late' : ''}">${esc(t('dlLast'))}: ${end.toLocaleDateString('ru-RU')}</p><p>${esc(tail)}</p>${kind === 'other' ? `<p>${esc(t('dlWage'))}</p>` : ''}`;
+  const total = Math.max(1, Math.round((end - new Date(y, m - 1, d)) / 864e5));
+  out.innerHTML = ring(Math.max(0, Math.min(1, left / total)), String(Math.max(0, left)), left < 0) + `<p class="calc-big${left < 0 ? ' late' : ''}">${esc(t('dlLast'))}: ${end.toLocaleDateString('ru-RU')}</p><p>${esc(tail)}</p>${kind === 'other' ? `<p>${esc(t('dlWage'))}</p>` : ''}`;
 }
 function calcAlimony() {
   const income = Number($('#alIncome').value), kids = Number($('#alKids').value);
-  $('#alOut').innerHTML = income > 0 ? `<p class="calc-big">${money(income / [0, 4, 3, 2][kids])} ${esc(t('alMonth'))}</p><p>${esc(t('alShare' + kids))}. ${esc(t('alNote'))}</p>` : '';
+  $('#alOut').innerHTML = income > 0 ? ring(1 / [0, 4, 3, 2][kids], ['', '¼', '⅓', '½'][kids]) + `<p class="calc-big">${money(income / [0, 4, 3, 2][kids])} ${esc(t('alMonth'))}</p><p>${esc(t('alShare' + kids))}. ${esc(t('alNote'))}</p>` : '';
 }
 function calcMrp() {
   const n = Number($('#mrpCount').value);
@@ -416,6 +453,17 @@ function applyLang() {
 function applyTheme(th) {
   document.documentElement.dataset.theme = th;
   store.set('aiteke_theme', th);
+  Scene.redraw();
+}
+/* тема расходится кругом от кнопки */
+function toggleTheme(e) {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return applyTheme(next);
+  const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => applyTheme(next)).ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' }));
 }
 const openRail = () => { $('#rail').classList.add('open'); $('#scrim').classList.add('show'); };
 const closeRail = () => { $('#rail').classList.remove('open'); $('#scrim').classList.remove('show'); };
@@ -473,7 +521,7 @@ document.addEventListener('click', e => {
 });
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); };
 $$('.seg button').forEach(b => b.onclick = () => { lang = b.dataset.lang; renderAll(); if ($('#pane-laws').classList.contains('on')) loadCatalog(); });
-$('#themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#themeBtn').onclick = toggleTheme;
 $('#newChat').onclick = () => { const e = chats.find(c => !c.messages.length); if (e) activeId = e.id; else newChat(); save(); showTab('chat'); renderAll(); closeRail(); $('#chatInput').focus(); };
 $('#clearAll').onclick = () => { if (confirm(t('confirmClear'))) { chats = []; activeId = null; ensureChat(); save(); renderAll(); } };
 $('#menuBtn').onclick = openRail; $('#railClose').onclick = closeRail; $('#scrim').onclick = closeRail;

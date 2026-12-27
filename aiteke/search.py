@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 
 from . import registry
 from .textutil import tokens, stem, weighted_tokens
+PAGE_MARK = re.compile(r"(?m)^[ \t]*\d{1,4} / \d{1,4}[ \t]*(?:\n|$)")
 
 ART_REF = re.compile(r"(?:\bст(?:атья|атьи|атье|атью|\.)?|\bбап(?:ы|та|қа)?)\s*[№#]?\s*(\d+(?:-\d+)?)", re.IGNORECASE)
 ART_REF_KZ = re.compile(r"(\d+(?:-\d+)?)\s*-?\s*бап", re.IGNORECASE)
@@ -64,6 +65,8 @@ class Index:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             data = json.load(f)
         ix.laws, ix.docs = data["laws"], data["docs"]
+        for d in ix.docs:   # номера страниц из PDF («84 / 175») не часть закона
+            d["text"] = PAGE_MARK.sub("", d["text"])
         ix._finalize()
         return ix
 
